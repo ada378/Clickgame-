@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            background: #222;
+            text-align: center;
+            font-family: sans-serif;
+            color: white;
+        }
+        #gamearea{
+            position: relative;
+            margin: 20px auto;
+            background: #333;
+            width:400px;
+            height: 500px;
+            border: 2px solid white;
+        }
+        #box{
+            position: absolute;
+            width: 50px;
+            height: 60px;
+            background: red;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+        
+    </style>
+   
+</head>
+<body>
+    <h2> Click The box</h2>
+
+    <p> Score:<span id="score">0</span></p>
+    <p>Time Left:<span id="time">20</span>sec</p>
+    <div id="gamearea">
+        <div id="box"></div>
+    </div>
+    <script>
+        var box=document.getElementById("box");
+        var gamearea=document.getElementById("gamearea");
+        var scoredisplay=document.getElementById("score");
+        var timedisplay=document.getElementById("time");
+        let score=0;
+        let win=10;
+        let timeleft=20;
+        let moveInterval,timeInterval;
+        
+
+        function moveBox(){
+            let x=Math.random()*(gamearea.clientWidth-box.clientWidth);
+            let y=Math.random()*(gamearea.clientHeight-box.clientHeight);
+
+            box.style.left=x+"px";
+            box.style.top=y+"px";
+
+        }
+        function endgame(message){
+            clearInterval(moveInterval);
+            clearInterval(timeInterval);
+            box.style.display="none";
+            alert(message);
+        }
+        
+        box.addEventListener("click",()=>{
+            score++;
+            scoredisplay.textContent=score;
+            
+            if(score>=win){
+                clearInterval(moveInterval);
+                //box.style.display="none";
+            
+                
+            }
+
+            else{
+            
+            moveBox();
+            }
+            
+        });
+
+        
+        
+
+         
+        setInterval(moveBox,1500);
+         
+        
+        //countdown time
+    
+       timeInterval=setInterval(() => {
+       timeleft--;
+       timedisplay.textContent=timeleft;
+       if(timeleft<=0){
+        if(score>=win){
+         
+         
+       }
+       else{
+        endgame("X Times Up You loose!")
+        
+        
+       }
+    }
+        }, 1000);
+
+
+
+    </script>
+    </body>
+</html>
